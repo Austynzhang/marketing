@@ -1,0 +1,142 @@
+filters:
+  and:
+    - file.ext == "md"
+    - order >= 1
+formulas:
+  ai_badge: if(ai_readiness == "核心重构", "🔴 核心重构", if(ai_readiness == "深度增效", "🟡 深度增效", "🟢 辅助提效"))
+  level_badge: if(level == "高阶", "⭐⭐⭐ 高阶", if(level == "进阶", "⭐⭐ 进阶", "⭐ 基础"))
+  kb_size_kb: (file.size / 1024).round(1)
+properties:
+  note.theater:
+    displayName: 所属战区
+  note.module:
+    displayName: 所属模块
+  note.subtitle:
+    displayName: 核心实战命题
+  note.owner_role:
+    displayName: 主责营销岗位
+  note.min_company_stage:
+    displayName: 建议启动企业阶段
+  note.order:
+    displayName: 序号
+  note.level:
+    displayName: 难度
+  note.ai_readiness:
+    displayName: AI赋能等级
+  note.mastery:
+    displayName: 掌握度
+  note.version:
+    displayName: 版本
+  note.updated:
+    displayName: 更新日期
+  formula.ai_badge:
+    displayName: 2026 AI重构度
+  formula.level_badge:
+    displayName: 能力层级
+  formula.kb_size_kb:
+    displayName: 体量(KB)
+views:
+  - type: table
+    name: 五大战区全景总表（按战区分组）
+    groupBy:
+      property: theater
+      direction: ASC
+    groupOrder:
+      - 第一战区：洞察与战略顶层
+      - 第二战区：供应品与资产铸造
+      - 第三战区：获客、培育与转化
+      - 第四战区：留存、增长与经营管控
+      - 第五战区：营销第一性原理、组织演进与职业终局
+    order:
+      - file.name
+      - module
+      - subtitle
+      - owner_role
+      - min_company_stage
+      - formula.ai_badge
+      - mastery
+    sort:
+      - property: module
+        direction: ASC
+      - property: order
+        direction: ASC
+  - type: table
+    name: 按企业规模阶段启动路线图
+    groupBy:
+      property: min_company_stage
+      direction: ASC
+    groupOrder:
+      - 0-1初创必做
+      - 1-10成长期
+      - 10-100扩张期
+      - 2000+成熟集团
+    order:
+      - file.name
+      - module
+      - owner_role
+      - subtitle
+      - formula.level_badge
+      - mastery
+    sort:
+      - property: module
+        direction: ASC
+      - property: order
+        direction: ASC
+  - type: table
+    name: 按主责营销岗位能力矩阵
+    groupBy:
+      property: owner_role
+      direction: ASC
+    order:
+      - file.name
+      - module
+      - min_company_stage
+      - subtitle
+      - formula.ai_badge
+      - mastery
+    sort:
+      - property: module
+        direction: ASC
+      - property: order
+        direction: ASC
+  - type: kanban
+    name: 能力掌握度看板（可拖拽）
+    groupBy:
+      property: mastery
+      direction: ASC
+    groupOrder:
+      - 待学习
+      - 实践中
+      - 已掌握
+      - 已建SOP
+    order:
+      - file.name
+      - module
+      - owner_role
+      - formula.ai_badge
+    sort:
+      - property: module
+        direction: ASC
+      - property: order
+        direction: ASC
+  - type: table
+    name: 2026 AI 赋能优先级矩阵
+    groupBy:
+      property: ai_readiness
+      direction: ASC
+    groupOrder:
+      - 核心重构
+      - 深度增效
+      - 辅助提效
+    order:
+      - file.name
+      - module
+      - owner_role
+      - min_company_stage
+      - subtitle
+      - mastery
+    sort:
+      - property: module
+        direction: ASC
+      - property: order
+        direction: ASC
